@@ -38,41 +38,25 @@
 
     <!-- CSS -->
     <link rel="stylesheet"
-          
+
     href="style.css">
-</head>
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Priscylla Portugal | Micropigmentação & Beauty Academy</title>
-
-    <!-- Favicon (Ícone na aba do navegador) -->
     <link rel="icon" type="image/jpeg" href="FOTO1.jpeg">
-
-    <!-- Meta Tags para Pré-visualização no WhatsApp e Redes Sociais -->
-    <meta property="og:title" content="Priscylla Portugal | Micropigmentação & Beauty Academy">
-    <meta property="og:description" content="Formando profissionais de excelência e alta lucratividade na área da beleza em São Gonçalo - RJ.">
-    <!-- ATENÇÃO: Substitua 'https://seu-site.vercel.app/FOTO1.jpeg' pelo link real da sua hospedagem quando o site estiver no ar -->
-    <meta property="og:image" content="https://priscylla-portugal-beauty-academy-s.vercel.app/FOTO1.jpeg">
-    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://priscylla-portugal-editorial.gabledmarigold32.chatgpt.site/FOTO1.jpeg">
 </head>
 
 <body>
 
     <!-- PRELOADER -->
-    <div class="preloader"
-         id="preloader">
+    <div class="preloader" id="preloader" aria-hidden="true" hidden>
 
         <div class="loader-content">
-            <h1 class="loader-logo">Priscylla Portugal</h1>
+            <p class="loader-logo">Priscylla Portugal</p>
             <div class="loader-bar"></div>
         </div>
     </div>
 
-    <!-- CURSOR PERSONALIZADO -->
-    <div class="custom-cursor"></div>
-    <div class="custom-cursor-dot"></div>
+    <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
+    <div class="reading-progress" aria-hidden="true"></div>
 
     <!-- CABEÇALHO -->
     <header id="main-header">
@@ -135,7 +119,7 @@
             <div class="header-actions">
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%21"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="btn btn-gold btn-header">
 
                     <span>Agendar Horário</span>
@@ -144,7 +128,7 @@
                 <button class="menu-toggle"
                         id="menu-toggle"
                         type="button"
-                        aria-label="Abrir menu">
+                        aria-label="Abrir menu" aria-controls="nav-menu" aria-expanded="false">
 
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -154,27 +138,25 @@
         </div>
     </header>
 
+    <main>
     <!-- INÍCIO -->
     <section id="inicio"
              class="hero-section">
 
-        <div class="hero-bg-particles"
-             id="hero-particles">
-        </div>
+        <div class="hero-orbit" aria-hidden="true"></div>
 
         <div class="container hero-container">
 
             <div class="hero-content">
 
                 <span class="hero-subtitle">
-                    Estética Facial de Luxo
+                    ESTÉTICA FACIAL · BEAUTY ACADEMY
                 </span>
 
                 <h1 class="hero-title">
-                    Realçando sua beleza com
-                    <span>excelência</span>
-                    e
-                    <span>naturalidade</span>
+                    <span class="hero-line"><b>Realçando</b></span>
+                    <span class="hero-line"><b>sua beleza.</b></span>
+                    <span class="hero-line"><b><em>Com naturalidade.</em></b></span>
                 </h1>
 
                 <p class="hero-text">
@@ -185,7 +167,7 @@
                 <div class="hero-buttons">
 
                     <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%21"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="btn btn-gold">
 
                         <i class="fab fa-whatsapp"></i>
@@ -219,21 +201,16 @@
 
             <div class="hero-image-container">
 
-                <div class="hero-ellipse-bg"></div>
+                <div class="portrait-outline" aria-hidden="true"></div>
 
                 <div class="hero-img-wrapper">
                     <img src="FOTO2.jpeg"
                          alt="Priscylla Portugal"
-                         class="hero-img">
+                         class="hero-img" fetchpriority="high">
                 </div>
 
-                <div class="floating-element float-1">
-                    <i class="fas fa-sparkles"></i>
-                </div>
-
-                <div class="floating-element float-2">
-                    <i class="fas fa-crown"></i>
-                </div>
+                <div class="beauty-float beauty-float-lips" aria-hidden="true"><img src="microlabial.png" alt="" width="941" height="1672"></div>
+                <div class="beauty-float beauty-float-brow" aria-hidden="true"><img src="design.png" alt="" width="1086" height="1448"></div>
             </div>
         </div>
     </section>
@@ -298,7 +275,36 @@
         </div>
     </section>
 
-<!-- CURSOS -->
+    <section id="detalhes" class="beauty-interlude" aria-labelledby="beauty-detail" data-focus="brow">
+        <div class="container beauty-interlude-grid">
+            <div class="beauty-editorial-copy">
+                <span class="section-tag">Estética facial</span>
+                <h2 id="beauty-detail">A beleza está<br><em>nos detalhes.</em></h2>
+                <p>O desenho das sobrancelhas e o tom dos lábios ajudam a valorizar seus traços.</p>
+                <div class="detail-switch" aria-label="Escolha o detalhe em destaque" hidden>
+                    <button type="button" data-detail="brow" aria-controls="beauty-composition" aria-pressed="true">Sobrancelhas</button>
+                    <button type="button" data-detail="lips" aria-controls="beauty-composition" aria-pressed="false">Lábios</button>
+                </div>
+                <a class="beauty-text-link" href="#atendimentos">Explorar atendimentos</a>
+            </div>
+            <div class="beauty-composition" id="beauty-composition">
+                <figure class="detail-frame detail-brow">
+                    <div class="detail-photo">
+                        <img src="design.png" alt="Detalhe de um olhar e uma sobrancelha" loading="lazy" width="1086" height="1448">
+                    </div>
+                    <figcaption>Design de sobrancelhas</figcaption>
+                </figure>
+                <figure class="detail-frame detail-lips">
+                    <div class="detail-photo">
+                        <img src="microlabial.png" alt="Detalhe de lábios em tom rosado" loading="lazy" width="941" height="1672">
+                    </div>
+                    <figcaption>Micropigmentação labial</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURSOS -->
     <section id="cursos" class="cursos-section section-padding scroll-reveal">
         <div class="container">
             <div class="text-center section-header">
@@ -328,7 +334,7 @@
                             com foco em biossegurança e eficácia absoluta.
                         </p>
                         <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20Laser%20Remove%21"
-                           target="_blank"
+                           target="_blank" rel="noopener"
                            class="curso-link">
                             Saiba Mais
                             <i class="fas fa-arrow-right"></i>
@@ -348,7 +354,7 @@
                             partida indispensável para grandes especialistas.
                         </p>
                         <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20de%20Design%20de%20Sobrancelha%21"
-                           target="_blank"
+                           target="_blank" rel="noopener"
                            class="curso-link">
                             Saiba Mais
                             <i class="fas fa-arrow-right"></i>
@@ -371,7 +377,7 @@
                             para resultados ultranaturais e sofisticados.
                         </p>
                         <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20Micro%20Intense%21"
-                           target="_blank"
+                           target="_blank" rel="noopener"
                            class="curso-link">
                             Saiba Mais
                             <i class="fas fa-arrow-right"></i>
@@ -392,7 +398,7 @@
                             com teoria, prática e suporte profissional.
                         </p>
                         <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20de%20Micropigmenta%C3%A7%C3%A3o%20Nano%20Fios%21"
-                           target="_blank"
+                           target="_blank" rel="noopener"
                            class="curso-link">
                             Saiba Mais
                             <i class="fas fa-arrow-right"></i>
@@ -413,7 +419,7 @@
                             acabamento sofisticado.
                         </p>
                         <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20de%20Micropigmenta%C3%A7%C3%A3o%20Shadow%21"
-                           target="_blank"
+                           target="_blank" rel="noopener"
                            class="curso-link">
                             Saiba Mais
                             <i class="fas fa-arrow-right"></i>
@@ -448,115 +454,115 @@
             <div class="atendimentos-grid">
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Design%20Personalizado"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Design Personalizado</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Design%20com%20Henna"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Design com Henna</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Design%20com%20Colora%C3%A7%C3%A3o"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Design com Coloração</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Design%20com%20Brow%20Lamination"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Design + Brow Lamination</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Nano%20Fios"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Nano Fios</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Microblading"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Microblading</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Micropigmenta%C3%A7%C3%A3o%20Shadow"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Micropigmentação Shadow</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Micropigmenta%C3%A7%C3%A3o%20Labial"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Micropigmentação Labial</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Lip%20Tint"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Lip Tint</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Neutraliza%C3%A7%C3%A3o%20ou%20Efeito%20Batom"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Neutralização ou Efeito Batom</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Limpeza%20de%20Pele"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Limpeza de Pele</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Lash%20Lifting"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Lash Lifting</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Hidragloss"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Hidragloss</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Epila%C3%A7%C3%A3o%20do%20Bu%C3%A7o"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Epilação com linha ou cera — Buço</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Epila%C3%A7%C3%A3o%20do%20Rosto"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Epilação com linha — Rosto</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Dermaplaning"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Dermaplaning</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Massagem%20Facial%20Relaxante"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Massagem Facial Relaxante 15min</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Remo%C3%A7%C3%A3o%20a%20Laser"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Remoção a Laser</span>
                 </a>
 
                 <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%20para%3A%20Peeling%20de%20Hollywood"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="atendimento-item">
                     <span>Peeling de Hollywood</span>
                 </a>
@@ -587,7 +593,7 @@
                     <!-- DESIGN DE SOBRANCELHAS -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Design%20de%20Sobrancelhas"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <img class="procedimento-foto-imagem"
                              src="design.png"
@@ -613,7 +619,7 @@
                     <!-- MICROPIGMENTAÇÃO NANO FIOS -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Micropigmenta%C3%A7%C3%A3o%20Nano%20Fios"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <div class="procedimento-foto-dupla"
                              aria-label="Resultados de Micropigmentação Nano Fios">
@@ -646,7 +652,7 @@
                     <!-- MICROPIGMENTAÇÃO LABIAL -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Micropigmenta%C3%A7%C3%A3o%20Labial"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <div class="procedimento-foto-container">
 
@@ -675,7 +681,7 @@
                     <!-- LIMPEZA DE PELE -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Micropigmenta%C3%A7%C3%A3o%20Labial"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <div class="procedimento-foto-container">
 
@@ -704,7 +710,7 @@
                     <!-- MICROPIGMENTAÇÃO SHADOW -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Micropigmenta%C3%A7%C3%A3o%20Shadow"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <img class="procedimento-foto-imagem"
                              src="shadow1.jpg"
@@ -730,7 +736,7 @@
                     <!-- REMOÇÃO DE TATUAGEM -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Remo%C3%A7%C3%A3o%20de%20Tatuagem"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <img class="procedimento-foto-imagem"
                              src="tatuagem.JPG"
@@ -756,7 +762,7 @@
                     <!-- REMOÇÃO DE MICROPIGMENTAÇÃO -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Remo%C3%A7%C3%A3o%20de%20Micropigmenta%C3%A7%C3%A3o"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <img class="procedimento-foto-imagem"
                              src="remosobran.jpg"
@@ -782,7 +788,7 @@
                     <!-- PEELING DE HOLLYWOOD -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Peeling%20de%20Hollywood"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <img class="procedimento-foto-imagem"
                              src="peeling.jpg"
@@ -808,7 +814,7 @@
                     <!-- HIDRAGLOSS -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Hidragloss"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <img class="procedimento-foto-imagem"
                              src="hidragloss.JPG"
@@ -834,7 +840,7 @@
                     <!-- LASH LIFTING -->
                     <a class="procedimento-foto-card"
                        href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Lash%20Lifting"
-                       target="_blank">
+                       target="_blank" rel="noopener">
 
                         <div class="procedimento-foto-container">
 
@@ -934,7 +940,7 @@
                     </div>
 
                     <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%21"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="address-item clickable-phone">
 
                         <i class="fas fa-phone-alt"></i>
@@ -947,7 +953,7 @@
                 </div>
 
                 <a href="https://maps.google.com"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="btn btn-gold mt-4">
 
                     <i class="fas fa-route"></i>
@@ -995,7 +1001,7 @@
                 <div class="social-links-grid">
 
                     <a href="https://www.instagram.com/priscyllaportugal?igsh=Y242NHYybzdwaG44"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="social-box">
 
                         <i class="fab fa-instagram"></i>
@@ -1003,7 +1009,7 @@
                     </a>
 
                     <a href="https://www.tiktok.com/@priscyllaportugall?_r=1&_t=ZS-96WFlmTM7N4"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="social-box">
 
                         <i class="fab fa-tiktok"></i>
@@ -1011,7 +1017,7 @@
                     </a>
 
                     <a href="https://www.facebook.com/share/1Cmv19epi1/?mibextid=wwXIfr"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="social-box">
 
                         <i class="fab fa-facebook-f"></i>
@@ -1019,7 +1025,7 @@
                     </a>
 
                     <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%21"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="social-box">
 
                         <i class="fab fa-whatsapp"></i>
@@ -1031,6 +1037,8 @@
     </section>
 
     <!-- RODAPÉ -->
+    </main>
+
     <footer>
 
         <div class="container footer-container">
@@ -1066,21 +1074,21 @@
                 <div class="f-social-icons">
 
                     <a href="https://www.instagram.com/priscyllaportugal?igsh=Y242NHYybzdwaG44"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        aria-label="Instagram">
 
                         <i class="fab fa-instagram"></i>
                     </a>
 
                     <a href="https://www.tiktok.com/@priscyllaportugall?_r=1&_t=ZS-96WFlmTM7N4"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        aria-label="TikTok">
 
                         <i class="fab fa-tiktok"></i>
                     </a>
 
                     <a href="https://www.facebook.com/share/1Cmv19epi1/?mibextid=wwXIfr"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        aria-label="Facebook">
 
                         <i class="fab fa-facebook-f"></i>
@@ -1094,14 +1102,14 @@
             <div class="container footer-bottom-flex">
 
                 <p>
-                    &copy; 2026 Priscylla Portugal. Todos os direitos reservados.
+                    &copy; 2026 Priscylla Portugal. Todos os direitos reservados e exclusivos.
                 </p>
 
                 <p>
-                    Desenvolvido por 
-                    <a href="https://wa.me/5521999385056?text=Ol%C3%A1%2C%20vi%20seu%20trabalho%20no%20site%20da%20Priscylla%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento!" 
-                       target="_blank" 
-                       style="color: inherit; text-decoration: underline; font-weight: 500;">
+                    Desenvolvido por
+                    <a href="https://wa.me/5521999385056?text=Ol%C3%A1%2C%20vi%20seu%20trabalho%20no%20site%20da%20Priscylla%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento!"
+                       target="_blank" rel="noopener"
+                       class="footer-credit">
                         João Pedro Vargas
                     </a>
                 </p>
@@ -1112,7 +1120,7 @@
 
     <!-- WHATSAPP FLUTUANTE -->
     <a href="https://wa.me/5521997779827?text=Ol%C3%A1%2C%20gostaria%20de%20um%20atendimento%21"
-       target="_blank"
+       target="_blank" rel="noopener"
        class="whatsapp-floating"
        aria-label="Contato direto pelo WhatsApp">
 
@@ -1139,7 +1147,6 @@
         <div class="foto-modal-conteudo">
 
             <img id="foto-modal-imagem"
-                 src=""
                  alt="Foto ampliada do procedimento">
 
             <p id="foto-modal-legenda"></p>
@@ -1147,8 +1154,9 @@
     </div>
 
     <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+    <script src="gsap.min.js" defer></script>
+    <script src="ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>
-```

@@ -2,54 +2,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================================================
-    // 1. PRELOADER
-    // ==========================================================================
-
-    const preloader = document.getElementById('preloader');
-
-    function esconderPreloader() {
-        if (!preloader) {
-            return;
-        }
-
-        setTimeout(() => {
-            preloader.style.opacity = '0';
-            preloader.style.visibility = 'hidden';
-
-            setTimeout(() => {
-                preloader.style.display = 'none';
-            }, 600);
-        }, 1000);
-    }
-
-    if (document.readyState === 'complete') {
-        esconderPreloader();
-    } else {
-        window.addEventListener('load', esconderPreloader);
-    }
-
-    // ==========================================================================
-    // 2. CURSOR PERSONALIZADO
-    // ==========================================================================
-
-    const cursor = document.querySelector('.custom-cursor');
-    const cursorDot = document.querySelector('.custom-cursor-dot');
-
-    if (
-        window.innerWidth > 768 &&
-        cursor &&
-        cursorDot
-    ) {
-        document.addEventListener('mousemove', (evento) => {
-            cursor.style.left = `${evento.clientX}px`;
-            cursor.style.top = `${evento.clientY}px`;
-
-            cursorDot.style.left = `${evento.clientX}px`;
-            cursorDot.style.top = `${evento.clientY}px`;
-        });
-    }
-
-    // ==========================================================================
     // 3. CABEÇALHO AO ROLAR
     // ==========================================================================
 
@@ -111,6 +63,13 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', fecharMenu);
     });
 
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navMenu?.classList.contains('active')) {
+            fecharMenu();
+            menuToggle.focus();
+        }
+    });
+
     document.addEventListener('click', (evento) => {
         if (
             navMenu &&
@@ -161,38 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     atualizarLinkAtivo();
-
-    // ==========================================================================
-    // 6. ANIMAÇÃO DOS ELEMENTOS AO ROLAR
-    // ==========================================================================
-
-    const elementosParaRevelar =
-        document.querySelectorAll('.scroll-reveal');
-
-    if ('IntersectionObserver' in window) {
-        const observador = new IntersectionObserver(
-            (entradas, observer) => {
-                entradas.forEach((entrada) => {
-                    if (entrada.isIntersecting) {
-                        entrada.target.classList.add('revealed');
-                        observer.unobserve(entrada.target);
-                    }
-                });
-            },
-            {
-                threshold: 0.1,
-                rootMargin: '0px 0px -80px 0px'
-            }
-        );
-
-        elementosParaRevelar.forEach((elemento) => {
-            observador.observe(elemento);
-        });
-    } else {
-        elementosParaRevelar.forEach((elemento) => {
-            elemento.classList.add('revealed');
-        });
-    }
 
     // ==========================================================================
     // 7. SLIDER DOS DEPOIMENTOS
@@ -291,6 +218,27 @@ document.addEventListener('DOMContentLoaded', () => {
     // 8. AMPLIAÇÃO DAS FOTOS DOS PROCEDIMENTOS
     // ==========================================================================
 
+    const beauty = document.querySelector('.beauty-interlude');
+    const detailSwitch = beauty.querySelector('.detail-switch');
+    const detailButtons = [...detailSwitch.querySelectorAll('button')];
+    detailSwitch.hidden = false;
+    detailButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            if (button.getAttribute('aria-pressed') === 'true') return;
+            const focus = button.dataset.detail;
+            beauty.dataset.focus = focus;
+            detailButtons.forEach((item) => {
+                item.setAttribute('aria-pressed', String(item === button));
+            });
+            if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const caption = beauty.querySelector('.detail-' + focus + ' figcaption');
+                gsap.fromTo(caption, { opacity: .4, y: 5 }, {
+                    opacity: 1, y: 0, duration: .45, overwrite: true, clearProps: 'opacity,transform'
+                });
+            }
+        });
+    });
+
     const fotoModal = document.getElementById('foto-modal');
 
     const fotoModalImagem =
@@ -339,6 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('modal-aberto');
 
         fotoModalFechar.focus();
+        if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.fromTo(fotoModalImagem, { autoAlpha: 0, scale: 0.96 }, {
+                autoAlpha: 1, scale: 1, duration: 0.48, ease: 'power3.out', overwrite: true
+            });
+        }
     }
 
     function fecharFoto() {
@@ -360,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(() => {
             if (!fotoModal.classList.contains('aberto')) {
-                fotoModalImagem.src = '';
+                fotoModalImagem.removeAttribute('src');
             }
         }, 300);
 
@@ -428,4 +381,107 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+});
+// Movimento editorial. Os controles do site também funcionam com movimento reduzido.
+document.addEventListener('DOMContentLoaded', () => {
+    if (!window.gsap || !window.ScrollTrigger) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+        const preloader = document.querySelector('#preloader');
+        const playIntro = window.scrollY < 30 && !location.hash;
+        if (playIntro) preloader.hidden = false;
+
+        const hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        if (playIntro) {
+            hero.from('.loader-logo', { autoAlpha: 0, y: 14, duration: .35 })
+                .to(preloader, {
+                    autoAlpha: 0,
+                    duration: .3,
+                    onComplete: () => { preloader.hidden = true; }
+                }, .46);
+        }
+
+        const opening = playIntro ? .55 : 0;
+        hero.from('.hero-subtitle', { y: 12, autoAlpha: 0, duration: .52 }, opening)
+            .from('.hero-line b', { yPercent: 120, duration: .85, stagger: .105 }, opening + .08)
+            .from('.hero-text, .hero-buttons, .hero-badges', {
+                y: 17, autoAlpha: 0, duration: .58, stagger: .08, clearProps: 'transform,opacity,visibility'
+            }, opening + .33)
+            .from('.hero-img-wrapper', {
+                clipPath: 'inset(12% 0 100% 0 round 45% 45% 0 0)', duration: 1.02
+            }, opening)
+            .from('.hero-img', { scale: 1.13, duration: 1.25 }, opening)
+            .from('.beauty-float', {
+                autoAlpha: 0, y: 24, scale: .88, stagger: .15, duration: .75
+            }, opening + .39);
+
+        gsap.to('.reading-progress', {
+            scaleX: 1, ease: 'none',
+            scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: .25 }
+        });
+
+        gsap.utils.toArray('.section-header, .sobre-info, .localizacao-info, .beauty-editorial-copy').forEach((group) => {
+            gsap.from(group.children, {
+                autoAlpha: 0, y: 28, duration: .69, stagger: .085, ease: 'power3.out',
+                scrollTrigger: { trigger: group, start: 'top 92%', once: true },
+                clearProps: 'transform,opacity,visibility'
+            });
+        });
+
+        gsap.utils.toArray('.sobre-img-box, .curso-img-lateral').forEach((frame, index) => {
+            gsap.from(frame, {
+                clipPath: index % 2 ? 'inset(0 96% 0 0)' : 'inset(0 0 96% 0)',
+                duration: 1.02, ease: 'power3.inOut',
+                scrollTrigger: { trigger: frame, start: 'top 94%', once: true },
+                clearProps: 'clipPath'
+            });
+        });
+
+        gsap.timeline({
+            defaults: { duration: 1.05, ease: 'power3.inOut', clearProps: 'clipPath' },
+            scrollTrigger: { trigger: '.beauty-composition', start: 'top 85%', once: true }
+        })
+            .from('.detail-brow .detail-photo', { clipPath: 'inset(0 0 100% 0)' }, 0)
+            .from('.detail-lips .detail-photo', { clipPath: 'inset(100% 0 0 0)' }, .16);
+
+        ScrollTrigger.batch('.curso-info-lateral, .procedimento-foto-card', {
+            start: 'top 96%',
+            once: true,
+            onEnter: (items) => gsap.from(items, {
+                y: 18, autoAlpha: 0, duration: .49, stagger: .075,
+                ease: 'power2.out', clearProps: 'transform,opacity,visibility'
+            })
+        });
+
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+        return () => { preloader.hidden = true; };
+    });
+
+    motion.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: .75 }
+        })
+            .to('.hero-image-container', { yPercent: 14 }, 0)
+            .to('.hero-content', { yPercent: -9 }, 0)
+            .to('.beauty-float-lips', { yPercent: -40, xPercent: -23, rotation: 15 }, 0)
+            .to('.beauty-float-brow', { yPercent: 39, xPercent: 18, rotation: -12 }, 0);
+
+        gsap.to('.detail-lips', {
+            yPercent: -9, ease: 'none',
+            scrollTrigger: { trigger: '.beauty-interlude', start: 'top bottom', end: 'bottom top', scrub: .7 }
+        });
+    });
+
+    motion.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: { trigger: '.hero-image-container', start: 'top 82%', end: 'bottom 20%', scrub: .42 }
+        })
+            .to('.beauty-float-lips', { yPercent: -23, rotation: 9 }, 0)
+            .to('.beauty-float-brow', { yPercent: 22, rotation: -7 }, 0);
+
+    });
 });
