@@ -2705,3 +2705,23 @@ html[data-acc-motion="true"] *::after {
     transition: none !important;
     scroll-behavior: auto !important;
 }
+.acc-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.acc-nav-btn:hover,
+.acc-nav-btn:focus-visible {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}

@@ -533,15 +533,18 @@ document.addEventListener("DOMContentLoaded", () => {
     sincronizarMovimentoGSAP(inicial);
 });
 
-/* ================= ACESSIBILIDADE (VERSÃO CORRIGIDA) ================= */
+/* ================= ACESSIBILIDADE (DOIS BOTÕES: MENU + FLUTUANTE) ================= */
 document.addEventListener("DOMContentLoaded", function () {
     const html = document.documentElement;
-    const btn = document.getElementById("acc-btn");
+    const btnFloat = document.getElementById("acc-btn");
+    const btnHeader = document.getElementById("acc-btn-header");
+    const buttons = [btnFloat, btnHeader].filter(Boolean);
     const panel = document.getElementById("acc-panel");
     const closeBtn = document.getElementById("acc-close");
 
-    if (!btn || !panel) return;
+    if (buttons.length === 0 || !panel) return;
 
+    let ultimoBotaoAcionado = btnFloat || btnHeader;
     const ACC_KEY = "pp_acc";
     const defaults = { mode: "padrao", font: 100, links: false, motion: false };
     let acc = { ...defaults };
@@ -588,19 +591,31 @@ document.addEventListener("DOMContentLoaded", function () {
     function togglePanel(abrir) {
         panel.hidden = !abrir;
         panel.style.display = abrir ? "block" : "none";
-        btn.setAttribute("aria-expanded", String(abrir));
+        buttons.forEach((b) => b.setAttribute("aria-expanded", String(abrir)));
     }
 
-    btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const vaiAbrir = panel.hidden || panel.style.display === "none";
-        togglePanel(vaiAbrir);
+    buttons.forEach((b) => {
+        b.addEventListener("click", function (e) {
+            e.stopPropagation();
+            ultimoBotaoAcionado = b;
+            if (b === btnHeader && typeof fecharMenu === "function") {
+                const navMenuEl = document.getElementById("nav-menu");
+                const menuToggleEl = document.getElementById("menu-toggle");
+                if (navMenuEl) navMenuEl.classList.remove("active");
+                if (menuToggleEl) {
+                    menuToggleEl.classList.remove("active");
+                    menuToggleEl.setAttribute("aria-expanded", "false");
+                }
+            }
+            const vaiAbrir = panel.hidden || panel.style.display === "none";
+            togglePanel(vaiAbrir);
+        });
     });
 
     if (closeBtn) {
         closeBtn.addEventListener("click", function () {
             togglePanel(false);
-            btn.focus();
+            if (ultimoBotaoAcionado) ultimoBotaoAcionado.focus();
         });
     }
 
@@ -633,10 +648,17 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    document.addEventListener("click", function (e) {
+        const clicouEmBotao = buttons.some((b) => b.contains(e.target));
+        if (!panel.hidden && !panel.contains(e.target) && !clicouEmBotao) {
+            togglePanel(false);
+        }
+    });
+
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !panel.hidden) {
             togglePanel(false);
-            btn.focus();
+            if (ultimoBotaoAcionado) ultimoBotaoAcionado.focus();
         }
     });
 
