@@ -502,11 +502,20 @@ document.addEventListener("DOMContentLoaded", function () {
         acc = { ...defaults, ...JSON.parse(localStorage.getItem(ACC_KEY) || "{}") };
     } catch (e) {}
 
-    function applyAcc() {
+   function applyAcc() {
         html.setAttribute("data-acc-mode", acc.mode);
         html.style.fontSize = acc.font + "%";
         html.setAttribute("data-acc-links", String(acc.links));
         html.setAttribute("data-acc-motion", String(acc.motion));
+
+        // Pausa ou retoma animações do GSAP quando existir na página
+        if (window.gsap && gsap.globalTimeline) {
+            if (acc.motion) {
+                gsap.globalTimeline.pause();
+            } else {
+                gsap.globalTimeline.resume();
+            }
+        }
 
         document.querySelectorAll("[data-acc-mode]").forEach(el => {
             el.setAttribute("aria-pressed", String(el.dataset.accMode === acc.mode));
