@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================================================
@@ -219,25 +218,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
 
     const beauty = document.querySelector('.beauty-interlude');
-    const detailSwitch = beauty.querySelector('.detail-switch');
-    const detailButtons = [...detailSwitch.querySelectorAll('button')];
-    detailSwitch.hidden = false;
-    detailButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-            if (button.getAttribute('aria-pressed') === 'true') return;
-            const focus = button.dataset.detail;
-            beauty.dataset.focus = focus;
-            detailButtons.forEach((item) => {
-                item.setAttribute('aria-pressed', String(item === button));
-            });
-            if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                const caption = beauty.querySelector('.detail-' + focus + ' figcaption');
-                gsap.fromTo(caption, { opacity: .4, y: 5 }, {
-                    opacity: 1, y: 0, duration: .45, overwrite: true, clearProps: 'opacity,transform'
+    const detailSwitch = beauty?.querySelector('.detail-switch');
+    if (beauty && detailSwitch) {
+        const detailButtons = [...detailSwitch.querySelectorAll('button')];
+        detailSwitch.hidden = false;
+        detailButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                if (button.getAttribute('aria-pressed') === 'true') return;
+                const focus = button.dataset.detail;
+                beauty.dataset.focus = focus;
+                detailButtons.forEach((item) => {
+                    item.setAttribute('aria-pressed', String(item === button));
                 });
-            }
+                const pausado = document.documentElement.getAttribute('data-acc-motion') === 'true';
+                if (!pausado && window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    const caption = beauty.querySelector('.detail-' + focus + ' figcaption');
+                    gsap.fromTo(caption, { opacity: .4, y: 5 }, {
+                        opacity: 1, y: 0, duration: .45, overwrite: true, clearProps: 'opacity,transform'
+                    });
+                }
+            });
         });
-    });
+    }
 
     const fotoModal = document.getElementById('foto-modal');
 
@@ -287,7 +289,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('modal-aberto');
 
         fotoModalFechar.focus();
-        if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const pausado = document.documentElement.getAttribute('data-acc-motion') === 'true';
+        if (!pausado && window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             gsap.fromTo(fotoModalImagem, { autoAlpha: 0, scale: 0.96 }, {
                 autoAlpha: 1, scale: 1, duration: 0.48, ease: 'power3.out', overwrite: true
             });
@@ -382,109 +385,154 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
-// Movimento editorial. Os controles do site também funcionam com movimento reduzido.
-document.addEventListener('DOMContentLoaded', () => {
-    if (!window.gsap || !window.ScrollTrigger) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const motion = gsap.matchMedia();
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
-        const preloader = document.querySelector('#preloader');
+// ==========================================================================
+// MOVIMENTO EDITORIAL (GSAP + SCROLLTRIGGER COM CONTROLE DE ACESSIBILIDADE)
+// ==========================================================================
+
+let gsapAccMedia = null;
+
+function sincronizarMovimentoGSAP(pausar) {
+    if (!window.gsap) return;
+
+    if (gsapAccMedia) {
+        gsapAccMedia.revert();
+        gsapAccMedia = null;
+    }
+
+    if (pausar) {
+        gsap.globalTimeline.pause();
+        if (window.ScrollTrigger) {
+            ScrollTrigger.getAll().forEach((st) => st.disable(false));
+        }
+        return;
+    }
+
+    if (window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.getAll().forEach((st) => st.enable(false));
+    }
+
+    gsapAccMedia = gsap.matchMedia();
+
+    gsapAccMedia.add("(prefers-reduced-motion: no-preference)", () => {
+        const preloader = document.querySelector("#preloader");
         const playIntro = window.scrollY < 30 && !location.hash;
-        if (playIntro) preloader.hidden = false;
+        if (playIntro && preloader) preloader.hidden = false;
 
-        const hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        if (playIntro) {
-            hero.from('.loader-logo', { autoAlpha: 0, y: 14, duration: .35 })
+        const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
+        if (playIntro && preloader) {
+            hero.from(".loader-logo", { autoAlpha: 0, y: 14, duration: 0.35 })
                 .to(preloader, {
                     autoAlpha: 0,
-                    duration: .3,
+                    duration: 0.3,
                     onComplete: () => { preloader.hidden = true; }
-                }, .46);
+                }, 0.46);
         }
 
-        const opening = playIntro ? .55 : 0;
-        hero.from('.hero-subtitle', { y: 12, autoAlpha: 0, duration: .52 }, opening)
-            .from('.hero-line b', { yPercent: 120, duration: .85, stagger: .105 }, opening + .08)
-            .from('.hero-text, .hero-buttons, .hero-badges', {
-                y: 17, autoAlpha: 0, duration: .58, stagger: .08, clearProps: 'transform,opacity,visibility'
-            }, opening + .33)
-            .from('.hero-img-wrapper', {
-                clipPath: 'inset(12% 0 100% 0 round 45% 45% 0 0)', duration: 1.02
+        const opening = playIntro ? 0.55 : 0;
+        hero.from(".hero-subtitle", { y: 12, autoAlpha: 0, duration: 0.52 }, opening)
+            .from(".hero-line b", { yPercent: 120, duration: 0.85, stagger: 0.105 }, opening + 0.08)
+            .from(".hero-text, .hero-buttons, .hero-badges", {
+                y: 17, autoAlpha: 0, duration: 0.58, stagger: 0.08, clearProps: "transform,opacity,visibility"
+            }, opening + 0.33)
+            .from(".hero-img-wrapper", {
+                clipPath: "inset(12% 0 100% 0 round 45% 45% 0 0)", duration: 1.02
             }, opening)
-            .from('.hero-img', { scale: 1.13, duration: 1.25 }, opening)
-            .from('.beauty-float', {
-                autoAlpha: 0, y: 24, scale: .88, stagger: .15, duration: .75
-            }, opening + .39);
+            .from(".hero-img", { scale: 1.13, duration: 1.25 }, opening)
+            .from(".beauty-float", {
+                autoAlpha: 0, y: 24, scale: 0.88, stagger: 0.15, duration: 0.75
+            }, opening + 0.39);
 
-        gsap.to('.reading-progress', {
-            scaleX: 1, ease: 'none',
-            scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: .25 }
-        });
-
-        gsap.utils.toArray('.section-header, .sobre-info, .localizacao-info, .beauty-editorial-copy').forEach((group) => {
-            gsap.from(group.children, {
-                autoAlpha: 0, y: 28, duration: .69, stagger: .085, ease: 'power3.out',
-                scrollTrigger: { trigger: group, start: 'top 92%', once: true },
-                clearProps: 'transform,opacity,visibility'
+        if (window.ScrollTrigger) {
+            gsap.to(".reading-progress", {
+                scaleX: 1, ease: "none",
+                scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.25 }
             });
-        });
 
-        gsap.utils.toArray('.sobre-img-box, .curso-img-lateral').forEach((frame, index) => {
-            gsap.from(frame, {
-                clipPath: index % 2 ? 'inset(0 96% 0 0)' : 'inset(0 0 96% 0)',
-                duration: 1.02, ease: 'power3.inOut',
-                scrollTrigger: { trigger: frame, start: 'top 94%', once: true },
-                clearProps: 'clipPath'
+            gsap.utils.toArray(".section-header, .sobre-info, .localizacao-info, .beauty-editorial-copy").forEach((group) => {
+                gsap.from(group.children, {
+                    autoAlpha: 0, y: 28, duration: 0.69, stagger: 0.085, ease: "power3.out",
+                    scrollTrigger: { trigger: group, start: "top 92%", once: true },
+                    clearProps: "transform,opacity,visibility"
+                });
             });
-        });
 
-        gsap.timeline({
-            defaults: { duration: 1.05, ease: 'power3.inOut', clearProps: 'clipPath' },
-            scrollTrigger: { trigger: '.beauty-composition', start: 'top 85%', once: true }
-        })
-            .from('.detail-brow .detail-photo', { clipPath: 'inset(0 0 100% 0)' }, 0)
-            .from('.detail-lips .detail-photo', { clipPath: 'inset(100% 0 0 0)' }, .16);
+            gsap.utils.toArray(".sobre-img-box, .curso-img-lateral").forEach((frame, index) => {
+                gsap.from(frame, {
+                    clipPath: index % 2 ? "inset(0 96% 0 0)" : "inset(0 0 96% 0)",
+                    duration: 1.02, ease: "power3.inOut",
+                    scrollTrigger: { trigger: frame, start: "top 94%", once: true },
+                    clearProps: "clipPath"
+                });
+            });
 
-        ScrollTrigger.batch('.curso-info-lateral, .procedimento-foto-card', {
-            start: 'top 96%',
-            once: true,
-            onEnter: (items) => gsap.from(items, {
-                y: 18, autoAlpha: 0, duration: .49, stagger: .075,
-                ease: 'power2.out', clearProps: 'transform,opacity,visibility'
+            gsap.timeline({
+                defaults: { duration: 1.05, ease: "power3.inOut", clearProps: "clipPath" },
+                scrollTrigger: { trigger: ".beauty-composition", start: "top 85%", once: true }
             })
-        });
+                .from(".detail-brow .detail-photo", { clipPath: "inset(0 0 100% 0)" }, 0)
+                .from(".detail-lips .detail-photo", { clipPath: "inset(100% 0 0 0)" }, 0.16);
 
-        document.fonts.ready.then(() => ScrollTrigger.refresh());
-        return () => { preloader.hidden = true; };
+            ScrollTrigger.batch(".curso-info-lateral, .procedimento-foto-card", {
+                start: "top 96%",
+                once: true,
+                onEnter: (items) => gsap.from(items, {
+                    y: 18, autoAlpha: 0, duration: 0.49, stagger: 0.075,
+                    ease: "power2.out", clearProps: "transform,opacity,visibility"
+                })
+            });
+
+            document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+
+        return () => {
+            if (preloader) preloader.hidden = true;
+        };
     });
 
-    motion.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+    gsapAccMedia.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
+        if (!window.ScrollTrigger) return;
         gsap.timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: .75 }
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: ".hero-section", start: "top top", end: "bottom top", scrub: 0.75 }
         })
-            .to('.hero-image-container', { yPercent: 14 }, 0)
-            .to('.hero-content', { yPercent: -9 }, 0)
-            .to('.beauty-float-lips', { yPercent: -40, xPercent: -23, rotation: 15 }, 0)
-            .to('.beauty-float-brow', { yPercent: 39, xPercent: 18, rotation: -12 }, 0);
+            .to(".hero-image-container", { yPercent: 14 }, 0)
+            .to(".hero-content", { yPercent: -9 }, 0)
+            .to(".beauty-float-lips", { yPercent: -40, xPercent: -23, rotation: 15 }, 0)
+            .to(".beauty-float-brow", { yPercent: 39, xPercent: 18, rotation: -12 }, 0);
 
-        gsap.to('.detail-lips', {
-            yPercent: -9, ease: 'none',
-            scrollTrigger: { trigger: '.beauty-interlude', start: 'top bottom', end: 'bottom top', scrub: .7 }
+        gsap.to(".detail-lips", {
+            yPercent: -9, ease: "none",
+            scrollTrigger: { trigger: ".beauty-interlude", start: "top bottom", end: "bottom top", scrub: 0.7 }
         });
     });
 
-    motion.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    gsapAccMedia.add("(max-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        if (!window.ScrollTrigger) return;
         gsap.timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: { trigger: '.hero-image-container', start: 'top 82%', end: 'bottom 20%', scrub: .42 }
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: ".hero-image-container", start: "top 82%", end: "bottom 20%", scrub: 0.42 }
         })
-            .to('.beauty-float-lips', { yPercent: -23, rotation: 9 }, 0)
-            .to('.beauty-float-brow', { yPercent: 22, rotation: -7 }, 0);
-
+            .to(".beauty-float-lips", { yPercent: -23, rotation: 9 }, 0)
+            .to(".beauty-float-brow", { yPercent: 22, rotation: -7 }, 0);
     });
+
+    gsap.globalTimeline.resume();
+    if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    let inicial = false;
+    try {
+        const salvo = JSON.parse(localStorage.getItem("pp_acc") || "{}");
+        inicial = Boolean(salvo.motion);
+    } catch (e) {}
+    sincronizarMovimentoGSAP(inicial);
 });
+
 /* ================= ACESSIBILIDADE (VERSÃO CORRIGIDA) ================= */
 document.addEventListener("DOMContentLoaded", function () {
     const html = document.documentElement;
@@ -502,7 +550,7 @@ document.addEventListener("DOMContentLoaded", function () {
         acc = { ...defaults, ...JSON.parse(localStorage.getItem(ACC_KEY) || "{}") };
     } catch (e) {}
 
-function applyAcc() {
+    function applyAcc() {
         html.setAttribute("data-acc-mode", acc.mode);
         html.setAttribute("data-acc-links", String(acc.links));
         html.setAttribute("data-acc-motion", String(acc.motion));
@@ -518,22 +566,7 @@ function applyAcc() {
         }
 
         // 2. Pausa ou retoma GSAP e ScrollTrigger de forma completa
-        if (window.gsap) {
-            gsap.globalTimeline.paused(Boolean(acc.motion));
-
-            if (window.ScrollTrigger) {
-                ScrollTrigger.getAll().forEach((st) => {
-                    if (acc.motion) {
-                        st.disable(false);
-                    } else {
-                        st.enable(false);
-                    }
-                });
-                if (!acc.motion) {
-                    ScrollTrigger.refresh();
-                }
-            }
-        }
+        sincronizarMovimentoGSAP(Boolean(acc.motion));
 
         document.querySelectorAll("[data-acc-mode]").forEach((el) => {
             el.setAttribute("aria-pressed", String(el.dataset.accMode === acc.mode));
@@ -551,6 +584,7 @@ function applyAcc() {
             localStorage.setItem(ACC_KEY, JSON.stringify(acc));
         } catch (e) {}
     }
+
     function togglePanel(abrir) {
         panel.hidden = !abrir;
         panel.style.display = abrir ? "block" : "none";
