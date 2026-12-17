@@ -588,17 +588,32 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (e) {}
     }
 
-    function togglePanel(abrir) {
+    function togglePanel(abrir, origemBotao = null) {
         panel.hidden = !abrir;
         panel.style.display = abrir ? "block" : "none";
         buttons.forEach((b) => b.setAttribute("aria-expanded", String(abrir)));
+
+        if (abrir) {
+            const veioDoTopo = origemBotao === btnHeader;
+            panel.classList.toggle("acc-panel--top", veioDoTopo);
+
+            // Move o foco direto para a primeira configuração dentro do painel para o NVDA anunciar na hora
+            const primeiroControle =
+                panel.querySelector("[data-acc-mode]") ||
+                panel.querySelector("button, [tabindex]");
+            if (primeiroControle && typeof primeiroControle.focus === "function") {
+                requestAnimationFrame(() => primeiroControle.focus());
+            }
+        } else {
+            panel.classList.remove("acc-panel--top");
+        }
     }
 
     buttons.forEach((b) => {
         b.addEventListener("click", function (e) {
             e.stopPropagation();
             ultimoBotaoAcionado = b;
-            if (b === btnHeader && typeof fecharMenu === "function") {
+            if (b === btnHeader) {
                 const navMenuEl = document.getElementById("nav-menu");
                 const menuToggleEl = document.getElementById("menu-toggle");
                 if (navMenuEl) navMenuEl.classList.remove("active");
@@ -607,12 +622,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     menuToggleEl.setAttribute("aria-expanded", "false");
                 }
             }
-            const vaiAbrir = panel.hidden || panel.style.display === "none";
-            togglePanel(vaiAbrir);
+            const estaAberto = !panel.hidden && panel.style.display !== "none";
+            togglePanel(!estaAberto, b);
         });
     });
 
-    if (closeBtn) {
+   if (closeBtn) {
         closeBtn.addEventListener("click", function () {
             togglePanel(false);
             if (ultimoBotaoAcionado) ultimoBotaoAcionado.focus();
@@ -648,7 +663,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    document.addEventListener("click", function (e) {
+   document.addEventListener("click", function (e) {
         const clicouEmBotao = buttons.some((b) => b.contains(e.target));
         if (!panel.hidden && !panel.contains(e.target) && !clicouEmBotao) {
             togglePanel(false);

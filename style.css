@@ -2725,3 +2725,18 @@ html[data-acc-motion="true"] *::after {
   opacity: 0.8;
   transform: translateY(-1px);
 }
+.acc-panel.acc-panel--top {
+    top: 84px;
+    bottom: auto;
+    right: 24px;
+    z-index: 9999;
+}
+
+@media (max-width: 768px) {
+    .acc-panel.acc-panel--top {
+        top: 76px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+    }
+}
