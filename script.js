@@ -502,22 +502,40 @@ document.addEventListener("DOMContentLoaded", function () {
         acc = { ...defaults, ...JSON.parse(localStorage.getItem(ACC_KEY) || "{}") };
     } catch (e) {}
 
-   function applyAcc() {
+function applyAcc() {
         html.setAttribute("data-acc-mode", acc.mode);
-        html.style.fontSize = acc.font + "%";
         html.setAttribute("data-acc-links", String(acc.links));
         html.setAttribute("data-acc-motion", String(acc.motion));
 
-        // Pausa ou retoma animações do GSAP quando existir na página
-        if (window.gsap && gsap.globalTimeline) {
-            if (acc.motion) {
-                gsap.globalTimeline.pause();
-            } else {
-                gsap.globalTimeline.resume();
+        // 1. Escala de fonte limpa sem deixar zoom preso ao restaurar
+        const scale = acc.font / 100;
+        html.style.setProperty("--acc-font-scale", String(scale));
+        html.style.fontSize = (16 * scale) + "px";
+
+        const mainEl = document.querySelector("main");
+        if (mainEl) {
+            mainEl.style.zoom = acc.font === 100 ? "" : String(scale);
+        }
+
+        // 2. Pausa ou retoma GSAP e ScrollTrigger de forma completa
+        if (window.gsap) {
+            gsap.globalTimeline.paused(Boolean(acc.motion));
+
+            if (window.ScrollTrigger) {
+                ScrollTrigger.getAll().forEach((st) => {
+                    if (acc.motion) {
+                        st.disable(false);
+                    } else {
+                        st.enable(false);
+                    }
+                });
+                if (!acc.motion) {
+                    ScrollTrigger.refresh();
+                }
             }
         }
 
-        document.querySelectorAll("[data-acc-mode]").forEach(el => {
+        document.querySelectorAll("[data-acc-mode]").forEach((el) => {
             el.setAttribute("aria-pressed", String(el.dataset.accMode === acc.mode));
         });
 
@@ -533,7 +551,6 @@ document.addEventListener("DOMContentLoaded", function () {
             localStorage.setItem(ACC_KEY, JSON.stringify(acc));
         } catch (e) {}
     }
-
     function togglePanel(abrir) {
         panel.hidden = !abrir;
         panel.style.display = abrir ? "block" : "none";

@@ -2675,25 +2675,33 @@ html[data-acc-mode="alto-contraste"] .detail-switch button[aria-pressed="true"] 
     color: #000 !important;
 }
 
-/* Sublinhar links (força em todos os links e textos dentro deles) */
+/* Tamanho do texto via variável/root */
+html {
+    font-size: calc(16px * var(--acc-font-scale, 1));
+}
+
+/* Sublinhar links com prioridade sobre .social-box e textos internos */
 html[data-acc-links="true"] a,
-html[data-acc-links="true"] a span,
-html[data-acc-links="true"] .nav-link,
 html[data-acc-links="true"] .social-box,
-html[data-acc-links="true"] .atendimento-item span,
-html[data-acc-links="true"] .curso-link,
-html[data-acc-links="true"] .procedimento-cta {
+html[data-acc-links="true"] .social-box:link,
+html[data-acc-links="true"] .social-box:visited,
+html[data-acc-links="true"] .social-box:hover,
+html[data-acc-links="true"] .social-box:active,
+html[data-acc-links="true"] a span,
+html[data-acc-links="true"] a h4,
+html[data-acc-links="true"] a p {
     text-decoration: underline !important;
     text-underline-offset: 4px !important;
     text-decoration-thickness: 2px !important;
 }
 
-/* Pausar animações CSS */
+/* Pausar animações e transições quando ativo */
+html[data-acc-motion="true"],
 html[data-acc-motion="true"] *,
 html[data-acc-motion="true"] *::before,
 html[data-acc-motion="true"] *::after {
-    animation-play-state: paused !important;
     animation: none !important;
+    animation-play-state: paused !important;
     transition: none !important;
     scroll-behavior: auto !important;
 }
