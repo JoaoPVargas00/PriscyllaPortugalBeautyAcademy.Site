@@ -38,8 +38,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet"
-
-    href="style.css">
+          href="style.css">
     <link rel="icon" type="image/jpeg" href="FOTO1.jpeg">
     <meta property="og:image" content="https://priscylla-portugal-editorial.gabledmarigold32.chatgpt.site/FOTO1.jpeg">
 </head>
@@ -1152,6 +1151,87 @@
             <p id="foto-modal-legenda"></p>
         </div>
     </div>
+
+    <!-- Botão e Painel de Acessibilidade -->
+    <button
+      id="acc-btn"
+      class="acc-btn"
+      aria-label="Abrir opções de acessibilidade"
+      aria-expanded="false"
+      aria-controls="acc-panel"
+      type="button"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="4" r="2"/>
+        <path d="M19 9h-5v11h-2v-6h-2v6H8V9H5V7h14v2z"/>
+      </svg>
+    </button>
+
+    <aside
+      id="acc-panel"
+      class="acc-panel"
+      aria-label="Configurações de acessibilidade"
+      hidden
+    >
+      <div class="acc-head">
+        <strong>Acessibilidade</strong>
+        <button type="button" id="acc-close" aria-label="Fechar acessibilidade">×</button>
+      </div>
+
+      <div class="acc-group">
+        <span class="acc-label">Modo de cor / Daltonismo</span>
+        <div class="acc-grid">
+          <button type="button" data-acc-mode="padrao" aria-pressed="true">Padrão</button>
+          <button type="button" data-acc-mode="alto-contraste" aria-pressed="false">Alto contraste</button>
+          <button type="button" data-acc-mode="protanopia" aria-pressed="false">Protanopia</button>
+          <button type="button" data-acc-mode="deuteranopia" aria-pressed="false">Deuteranopia</button>
+          <button type="button" data-acc-mode="tritanopia" aria-pressed="false">Tritanopia</button>
+          <button type="button" data-acc-mode="mono" aria-pressed="false">Escala de cinza</button>
+        </div>
+      </div>
+
+      <div class="acc-group">
+        <span class="acc-label">Tamanho do texto</span>
+        <div class="acc-row">
+          <button type="button" id="acc-font-dec" aria-label="Diminuir texto">A-</button>
+          <button type="button" id="acc-font-rst" aria-label="Tamanho padrão do texto">100%</button>
+          <button type="button" id="acc-font-inc" aria-label="Aumentar texto">A+</button>
+        </div>
+      </div>
+
+      <div class="acc-group">
+        <button type="button" id="acc-links" aria-pressed="false">Sublinhar links</button>
+        <button type="button" id="acc-motion" aria-pressed="false">Pausar animações</button>
+        <button type="button" id="acc-reset" class="acc-reset">Restaurar padrão</button>
+      </div>
+    </aside>
+
+    <!-- Filtros SVG para Daltonismo (invisíveis na tela) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="f-protanopia">
+          <feColorMatrix type="matrix" values="
+            0.567 0.433 0     0 0
+            0.558 0.442 0     0 0
+            0     0.242 0.758 0 0
+            0     0     0     1 0"/>
+        </filter>
+        <filter id="f-deuteranopia">
+          <feColorMatrix type="matrix" values="
+            0.625 0.375 0   0 0
+            0.7   0.3   0   0 0
+            0     0.3   0.7 0 0
+            0     0     0   1 0"/>
+        </filter>
+        <filter id="f-tritanopia">
+          <feColorMatrix type="matrix" values="
+            0.95  0.05  0     0 0
+            0     0.433 0.567 0 0
+            0     0.475 0.525 0 0
+            0     0     0     1 0"/>
+        </filter>
+      </defs>
+    </svg>
 
     <!-- JAVASCRIPT -->
     <script src="gsap.min.js" defer></script>

@@ -2470,3 +2470,222 @@ section[id] { scroll-margin-top: 84px; }
     .hero-badges { flex-direction: row; gap: 10px 17px; }
     .hero-image-container { margin-top: .25rem; }
 }
+/* ================= ACESSIBILIDADE ================= */
+
+.acc-btn {
+    position: fixed;
+    left: max(20px, env(safe-area-inset-left));
+    bottom: max(24px, env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--peacock-blue, #112d29);
+    color: var(--editorial-cream, #f9ecdc);
+    display: grid;
+    place-items: center;
+    z-index: 9998 !important;
+    border: 2px solid var(--gold-premium, #a17b4c);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    pointer-events: auto !important;
+    transition: transform 0.25s ease;
+}
+
+.acc-btn:hover {
+    transform: scale(1.06);
+}
+
+.acc-btn svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.acc-panel {
+    position: fixed;
+    left: max(20px, env(safe-area-inset-left));
+    bottom: 90px;
+    width: min(310px, calc(100vw - 2.5rem));
+    background: #fff;
+    color: var(--text-dark, #232b25);
+    border: 1px solid rgba(17, 45, 41, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    z-index: 9999 !important;
+    pointer-events: auto !important;
+    box-shadow: 0 18px 40px rgba(17, 45, 41, 0.28);
+    font-family: var(--font-body, 'Poppins', sans-serif);
+    font-size: 0.85rem;
+}
+
+#acc-panel[hidden] {
+    display: none !important;
+}
+
+.acc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e6ddd5;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+    color: var(--peacock-blue, #112d29);
+}
+
+.acc-head button {
+    font-size: 1.5rem;
+    line-height: 1;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--peacock-blue, #112d29);
+}
+
+.acc-group {
+    margin-bottom: 0.85rem;
+}
+
+.acc-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-premium, #a17b4c);
+    margin-bottom: 0.45rem;
+}
+
+.acc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.acc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.acc-panel button[data-acc-mode],
+.acc-panel .acc-row button,
+#acc-links,
+#acc-motion {
+    border: 1px solid #d5c7bb;
+    background: var(--nude-champagne, #f8f1e8);
+    color: var(--peacock-blue, #112d29);
+    padding: 0.55rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: 0.2s;
+    width: 100%;
+    margin-bottom: 0.35rem;
+}
+
+.acc-panel button[aria-pressed="true"] {
+    background: var(--peacock-blue, #112d29);
+    color: #fff;
+    border-color: var(--peacock-blue, #112d29);
+}
+
+.acc-reset {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    font-size: 0.76rem;
+    text-decoration: underline;
+    color: var(--gold-premium, #a17b4c);
+}
+
+/* Filtros de daltonismo e escala de cinza */
+html[data-acc-mode="protanopia"] main,
+html[data-acc-mode="protanopia"] header,
+html[data-acc-mode="protanopia"] footer {
+    filter: url(#f-protanopia);
+}
+
+html[data-acc-mode="deuteranopia"] main,
+html[data-acc-mode="deuteranopia"] header,
+html[data-acc-mode="deuteranopia"] footer {
+    filter: url(#f-deuteranopia);
+}
+
+html[data-acc-mode="tritanopia"] main,
+html[data-acc-mode="tritanopia"] header,
+html[data-acc-mode="tritanopia"] footer {
+    filter: url(#f-tritanopia);
+}
+
+html[data-acc-mode="mono"] main,
+html[data-acc-mode="mono"] header,
+html[data-acc-mode="mono"] footer {
+    filter: grayscale(100%);
+}
+
+/* Alto contraste para baixa visão */
+html[data-acc-mode="alto-contraste"] body,
+html[data-acc-mode="alto-contraste"] section,
+html[data-acc-mode="alto-contraste"] #main-header,
+html[data-acc-mode="alto-contraste"] footer,
+html[data-acc-mode="alto-contraste"] .sobre-card,
+html[data-acc-mode="alto-contraste"] .curso-card-lateral,
+html[data-acc-mode="alto-contraste"] .atendimento-item,
+html[data-acc-mode="alto-contraste"] .procedimento-foto-card,
+html[data-acc-mode="alto-contraste"] .procedimento-foto-conteudo,
+html[data-acc-mode="alto-contraste"] .social-box {
+    background: #000 !important;
+    color: #fff !important;
+    border-color: #ffe600 !important;
+}
+
+html[data-acc-mode="alto-contraste"] h1,
+html[data-acc-mode="alto-contraste"] h2,
+html[data-acc-mode="alto-contraste"] h3,
+html[data-acc-mode="alto-contraste"] h4,
+html[data-acc-mode="alto-contraste"] p,
+html[data-acc-mode="alto-contraste"] span,
+html[data-acc-mode="alto-contraste"] .logo,
+html[data-acc-mode="alto-contraste"] .nav-link,
+html[data-acc-mode="alto-contraste"] .badge-number,
+html[data-acc-mode="alto-contraste"] .badge-label {
+    color: #fff !important;
+}
+
+html[data-acc-mode="alto-contraste"] a,
+html[data-acc-mode="alto-contraste"] .section-tag,
+html[data-acc-mode="alto-contraste"] .hero-subtitle,
+html[data-acc-mode="alto-contraste"] em,
+html[data-acc-mode="alto-contraste"] .curso-link,
+html[data-acc-mode="alto-contraste"] .procedimento-cta {
+    color: #ffe600 !important;
+}
+
+html[data-acc-mode="alto-contraste"] .btn,
+html[data-acc-mode="alto-contraste"] .detail-switch button {
+    background: #000 !important;
+    color: #ffe600 !important;
+    border: 2px solid #ffe600 !important;
+}
+
+html[data-acc-mode="alto-contraste"] .btn-gold,
+html[data-acc-mode="alto-contraste"] .detail-switch button[aria-pressed="true"] {
+    background: #ffe600 !important;
+    color: #000 !important;
+}
+
+/* Sublinhar links */
+html[data-acc-links="true"] a {
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}
+
+/* Pausar animações */
+html[data-acc-motion="true"] *,
+html[data-acc-motion="true"] *::before,
+html[data-acc-motion="true"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
